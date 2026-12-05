@@ -1,0 +1,20 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test-and-run:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install --require-hashes --no-deps -r requirements.lock
+      - run: PYTHONPATH=src CI=1 python -m pytest -q
+      - run: PYTHONPATH=src python -m pramaan run --out out
+      - uses: actions/upload-artifact@v4
+        with: { name: pramaan-report, path: out/ }
+  docker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t pramaan:ci .
+      - run: mkdir -p out && time docker run --rm --network none -v "$PWD/out:/app/out" pramaan:ci all
