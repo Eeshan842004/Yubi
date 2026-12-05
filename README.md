@@ -20,7 +20,7 @@ make run        # = docker build -t pramaan:1.1.0 . && docker run --rm --network
 
 Plain Docker equivalent: `docker build -t pramaan . && docker run --rm --network none pramaan`.
 
-The run takes about 85 s on 2 vCPU, well under the 3-minute limit, and needs no network and no API keys. It does two things:
+The run takes 2 min 19 s in Docker on a GitHub Actions ubuntu-24.04 runner (tests included), under the 3-minute limit, and needs no network and no API keys. It does two things:
 
 1. **Tests:** runs the 45-test invariant suite (unit, property-based, metamorphic, statistical, adversarial).
 2. **Valuation:** values the committed sample universe in `data/sample/` (1,195 bonds, 160 trading days), then:

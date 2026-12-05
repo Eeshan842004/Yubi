@@ -59,7 +59,7 @@ Concurrency: pure stages, immutable calibration snapshots.
 Adversarial inputs: malformed ISINs, negative coupons, unknown conventions, duplicates, sub-lot and fat-finger trades, unrated issuers, shocks, thin markets, hidden distress.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-Environment: Linux, 2 vCPU, Python 3.13, numpy 2.5.3, one BLAS thread, no network.
+Environment: GitHub ubuntu-24.04 runner, Python 3.13, numpy 2.5.3, one BLAS thread, no network.
 Data: synthetic market (seed 7) with 350 issuers, 1,195 bonds, 160 days, t(3) noise, a +150bp shock on day 125, and dirty rows. Evaluated walk-forward over 100 days (3,188 trades).
 
 | Level | Coverage (Wilson 95%) | Worst group | Width | Gaussian, same model |
@@ -74,7 +74,7 @@ Data: synthetic market (seed 7) with 350 issuers, 1,195 bonds, 160 days, t(3) no
 - **Never-traded bonds (synthetic counterfactuals):** 0.917 at 90%.
 - **Out-of-sample seeds 1000–1004:** 90% coverage 0.913–0.914.
 - **Stress:** +300bp shock 0.929, hidden distress 0.912, thin market 0.917 (29% abstain).
-- **Runtime:** 63s (83s with tests); kernel 2.5M prices/s, 152k yield solves/s.
+- **Runtime:** 106s (139s in Docker, with tests); kernel 2.5M prices/s, 152k yield solves/s.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 - **Gave up:** some sharpness, for guarantees and auditability.

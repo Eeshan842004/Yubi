@@ -5,7 +5,7 @@ Every requirement in the challenge PDF, with where to verify it.
 | PDF requirement | Where it is satisfied | How to verify |
 | --- | --- | --- |
 | Repo schema: README.md, SUBMISSION.md, Dockerfile/lockfile, src/, tests/ | Repo root | `ls` |
-| One-command run, end to end on sample data, < 3 min | `Makefile` `run` target, `Dockerfile`, `scripts/entrypoint.sh`, `data/sample/` | `make run` (about 85 s measured, tests included) |
+| One-command run, end to end on sample data, < 3 min | `Makefile` `run` target, `Dockerfile`, `scripts/entrypoint.sh`, `data/sample/` | `make run` (139 s measured in the CI Docker run, tests included) |
 | Strict dependency pinning | `requirements.lock` (sha256 hashes), `pyproject.toml` (exact versions); base image pinned via `make pin-image` | `pip install --require-hashes --no-deps -r requirements.lock` |
 | Invariant test suites | `tests/` (45 tests): see the table below | `make test` |
 | No hardcoding; out-of-sample data, stress workloads | Model fits only on input data; `configs/default.toml` seeds 1000–1004; 4 stress scenarios; `--synthetic SEED`, `--data DIR` | "Out-of-sample seeds" and "Stress scenarios" in `out/report/index.html` |
