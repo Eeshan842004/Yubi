@@ -1,6 +1,6 @@
 # AI assistance audit log
 
-**Tools used:** [fill in exactly what you used, e.g. Claude (Anthropic) for research, design review and code drafting]. Every AI suggestion was checked by simulation or tests before it was kept.
+**Tools used:** Claude Code (Anthropic). Every AI suggestion was checked by simulation or tests before it was kept.
 
 | # | Phase | What the AI produced | How it was caught | Diagnosis | Fix |
 | --- | --- | --- | --- | --- | --- |

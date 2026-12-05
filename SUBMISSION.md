@@ -1,7 +1,7 @@
 Submission Header: Problem 2 – Illiquid Asset Valuation & Uncertainty Calibration
-Candidate Name: [Full Name]
-Institution & Roll Identifier: VIT | [Roll Number]
-GitHub Repository Link: [URL]
+Candidate Name: Eeshan Gupta
+Institution & Roll Identifier: VIT | 23BCI0034
+GitHub Repository Link: https://github.com/Eeshan842004/Yubi
 Target Commit Hash: [SHA]
 
 ## 1. Problem Definition
@@ -69,7 +69,7 @@ Data: synthetic market (seed 7) with 350 issuers, 1,195 bonds, 160 days, t(3) no
 | 95% | 0.958 (0.950–0.964) | 0.942 | 209bp | 0.872 |
 
 - **MAE:** 26.9bp, against 43.0bp (last trade) and 61.1bp (matrix only).
-- **Interval score (lower is better):** 190.6 vs 194.7bp (Gaussian) at 90%; 257.9 vs 268.6bp at 95%.
+- **Interval score:** 190.6 vs 194.7bp (Gaussian) at 90%; 257.9 vs 268.6bp at 95%.
 - **Bonds stale for more than 30 days that then trade:** 0.905 coverage at 90% (n=1,015).
 - **Never-traded bonds (synthetic counterfactuals):** 0.917 at 90%.
 - **Out-of-sample seeds 1000–1004:** 90% coverage 0.913–0.914.
@@ -83,7 +83,7 @@ Data: synthetic market (seed 7) with 350 issuers, 1,195 bonds, 160 days, t(3) no
 - **Production:** Kafka → hourly calibration job → versioned Postgres/Redis snapshots → stateless pricers.
 
 ## 8. AI Assistance Audit Log
-Tools: [list exactly what you used, e.g. Claude].
+Tools: Claude Code (Anthropic).
 
 Flawed AI logic caught: the AI-proposed design merged small Mondrian groups into a parent group. Simulation showed its coverage at 0.25 (target 0.90): the guarantee covers the merged population, not the subgroup. Fix: each group uses its own quantile, and too-small groups ABSTAIN.
 
