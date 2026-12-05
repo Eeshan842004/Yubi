@@ -1,0 +1,18 @@
+# Pramaan default configuration. Every field maps 1:1 to pramaan.pipeline.Config.
+lookback = 60        # business days of trades for the point model
+cal_window = 40      # business days of calibration scores
+warmup = 20
+alphas = [0.5, 0.2, 0.1, 0.05]   # 50/80/90/95% intervals (add 0.01 for 99%: groups then need >= 99 points)
+aci = true
+gamma = 0.05
+weighting = true
+ess_min = 30.0
+outlier_bp = 150.0
+outlier_k = 8.0
+prop_every = 5
+stale_days = 30
+recent_days = 3
+decay_halflife = 10.0   # time-decay weights on calibration scores (business days); remove for plain split conformal
+
+[evaluation]
+seeds = [1000, 1001, 1002, 1003, 1004]   # pre-registered out-of-sample seeds; all are reported
