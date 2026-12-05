@@ -1,5 +1,7 @@
 # Pramaan: illiquid bond valuation with calibrated uncertainty
 
+[![ci](https://github.com/Eeshan842004/Yubi/actions/workflows/ci.yml/badge.svg)](https://github.com/Eeshan842004/Yubi/actions/workflows/ci.yml)
+
 **Yubi Engineering Campus Challenge, Problem 2: Illiquid Asset Valuation & Uncertainty Calibration**
 
 Pramaan ("proof") prices every Indian corporate bond, whether or not it traded recently. Each bond gets:
