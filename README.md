@@ -12,6 +12,25 @@ Pramaan ("proof") prices every Indian corporate bond, whether or not it traded r
 
 The intervals' coverage of the next marketable trade is a finite-sample guarantee when calibration and test trades are exchangeable, and the walk-forward run measures it. When no guarantee applies, the bond is flagged `ABSTAIN` instead of being given a guess.
 
+## At a glance (for reviewers)
+
+Every claim below can be checked in the linked file or in the CI run; nothing is hand-edited.
+
+| Challenge requirement | Result | Where to verify |
+| --- | --- | --- |
+| One command, under 3 minutes, no network | `docker build` 25 s + `docker run --network none` 2 min 19 s on a clean GitHub runner | [CI `docker` job](https://github.com/Eeshan842004/Yubi/actions/workflows/ci.yml), `Makefile` |
+| Strict dependency pinning | Every wheel pinned and sha256-hashed for all platforms; base image pinned by digest | `requirements.lock`, `Dockerfile` |
+| Invariant test suites | 45 tests: property-based, metamorphic, statistical, adversarial, no-look-ahead | `tests/`, [CI `test-and-run` job](https://github.com/Eeshan842004/Yubi/actions/workflows/ci.yml) |
+| Calibrated uncertainty | 90% intervals cover 0.913 of 3,188 held-out trades (Wilson 95%: 0.903–0.922); 0.913–0.914 on 5 unseen seeds | `out/metrics.json`, `docs/DESIGN.md` |
+| Better than a Gaussian interval | Interval score at 90%: 190.6 bp vs 194.7 bp | `out/metrics.json` |
+| Honest about what it does not know | 136 of 1,195 bonds are flagged `ABSTAIN` with a reason instead of a guess | `out/prices.csv` |
+| No hardcoding, works on new data | `run --data <dir>` and `run --synthetic <seed>`; 5 pre-registered seeds and 4 stress scenarios, all reported | `configs/default.toml` |
+| Every price explainable | `python -m pramaan explain <ISIN>` | `out/components.csv`, "Other commands" below |
+| AI use disclosed | Flawed AI proposals, how each was caught, and the fix | `docs/AI_AUDIT_LOG.md` |
+
+Reference run on Linux (CI, Docker and plain Python give the same value): run hash `0e69e7be0fdcf91c…`.
+The submission itself is [SUBMISSION.md](SUBMISSION.md); the design rationale is [docs/DESIGN.md](docs/DESIGN.md).
+
 ## One command
 
 ```bash
